@@ -1,43 +1,33 @@
+# Bookstore
 
-# Book Store App
+A React and TypeScript frontend for browsing a book catalog and managing its entries. It connects to a separate Bookstore API.
 
-A brief description of what this project does and who it's for
+- [Frontend deployment](https://bookstore-app-ts.vercel.app)
+- [API deployment](https://bookstore-server-ts.vercel.app)
+- [API source](https://github.com/shafiimam/bookstore-server-ts)
 
+## Features
 
-## Deployment
+- Browse the catalog and open individual book details.
+- Sign up or sign in to access protected book creation and editing screens.
+- Use reusable forms and shared state across catalog and account views.
 
+## Stack and dependencies
 
-frontend URL : https://bookstore-app-ts.vercel.app
+React 18, TypeScript, and Vite power the frontend. React Router handles navigation, Redux Toolkit manages shared state, Firebase handles authentication, Chakra UI provides interface components, and React Hook Form manages data entry.
 
-backend URL : https://bookstore-server-ts.vercel.app
-## Authors
-
-- [@shafimam](https://www.github.com/shafiimam)
-
-
-## Run Locally
-
-Clone the project
-
-```bash
-  git clone https://github.com/shafiimam/bookstore-app-ts.git
-```
-
-Go to the project directory
+## Run locally
 
 ```bash
-  cd bookstore-app-ts
+git clone https://github.com/shafiimam/bookstore-app-ts.git
+cd bookstore-app-ts
+npm install
+npm run dev
 ```
 
-Install dependencies
+Open the URL printed by Vite. Catalog requests and authentication depend on the API and Firebase configuration used by the app. Run `npm run build` to check TypeScript and build the production bundle.
 
-```bash
-  npm install
-```
+## Engineering decisions
 
-Start the server
-
-```bash
-  npm run dev
-```
-
+- **Protected editing.** React Router guards the create and edit screens so sign-in is part of the editing flow.
+- **Shared application state.** Redux Toolkit lets catalog views share data across routes. TypeScript makes component and state contracts explicit, while Chakra UI keeps form and navigation components consistent.
